@@ -7,9 +7,9 @@ current_supervision:
     topic: Titan seismology and seismic attenuation in planetary ice shells, in preparation for NASA's Dragonfly mission.
     cosupervision: S. Rodriguez and T. Kawamura
   - name: Milan Mauro
-    status: Incoming
-    status_class: incoming
-    period: Starting October 2026
+    status: Current
+    status_class: current
+    period: Since October 2026
     role: PhD student, 50% supervision
     topic: Lunar environmental seismology and scientific preparation for NASA's Farside Seismic Suite.
     cosupervision: A. Mangeney
