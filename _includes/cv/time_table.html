@@ -2,13 +2,11 @@
     {% for content in entry.contents %}
       <li class="list-group-item">
         <div class="cv-timeline-entry">
-          {% if content.year %}
-            <div class="cv-year">
+          <div class="cv-year">{%- if content.year %}
               <span class="badge font-weight-bold text-uppercase align-middle">
                 {{ content.year }}
               </span>
-            </div>
-          {% endif %}
+            {% endif -%}</div>
           <div class="cv-entry-content">
             {% if content.title %}
             <h4 class="title font-weight-bold">{{content.title}}</h4>

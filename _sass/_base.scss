@@ -617,6 +617,10 @@ footer.sticky-bottom {
 
   .cv-year {
     text-align: left;
+
+    &:empty {
+      display: none;
+    }
   }
 }
 
