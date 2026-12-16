@@ -32,20 +32,6 @@ nav_order: 4
     </div>
   </section>
 
-  <section class="people-section" aria-labelledby="recent-projects">
-    <h2 id="recent-projects">Recent student projects</h2>
-    <p class="people-section-intro">Selected MSc and BSc projects completed or undertaken in 2026.</p>
-    <div class="people-project-grid">
-      {% for person in site.data.people.recent_projects %}
-        <article class="people-project">
-          <h3>{{ person.name }}</h3>
-          <p class="people-meta">{{ person.level }} · {{ person.institution }}</p>
-          <p>{{ person.topic }}</p>
-        </article>
-      {% endfor %}
-    </div>
-  </section>
-
   <section class="people-section" aria-labelledby="phd-alumni">
     <h2 id="phd-alumni">PhD alumni</h2>
     <div class="people-table-wrap">

@@ -14,24 +14,6 @@ current_supervision:
     topic: Lunar environmental seismology and scientific preparation for NASA's Farside Seismic Suite.
     cosupervision: A. Mangeney
 
-recent_projects:
-  - name: Noémie Divoux
-    level: 2nd-year MSc, Natural Hazards
-    institution: IPGP
-    topic: InSAR time-series analysis of the May 2025 Blatten rock avalanche.
-  - name: Kean Ruzicska
-    level: 1st-year MSc
-    institution: Sorbonne Université
-    topic: Numerical modeling of rock avalanches for hazard scenarios and constraints on exposed infrastructure.
-  - name: Fidèle Mochael
-    level: 3rd-year BSc, Physics
-    institution: Université Paris-Est Créteil
-    topic: Detection and analysis of boulder avalanches on the Moon.
-  - name: Ségal Le Roy
-    level: 1st-year MSc
-    institution: IPGP
-    topic: Multiscale characterization of bare-soil roughness.
-
 phd_alumni:
   - name: Yassine Boukhari
     year: 2025
@@ -73,6 +55,22 @@ former_team:
     topic: Image-analysis and quality-control tools for airborne, drone, and satellite remote-sensing data.
 
 student_archive:
+  - name: Noémie Divoux
+    level: 2nd-year MSc, Natural Hazards
+    institution: IPGP
+    topic: InSAR time-series analysis of the May 2025 Blatten rock avalanche.
+  - name: Kean Ruzicska
+    level: 1st-year MSc
+    institution: Sorbonne Université
+    topic: Numerical modeling of rock avalanches for hazard scenarios and constraints on exposed infrastructure.
+  - name: Fidèle Michael
+    level: 3rd-year BSc, Physics
+    institution: Université Paris-Est Créteil
+    topic: Detection and analysis of boulder avalanches on the Moon.
+  - name: Ségal Le Roy
+    level: 1st-year MSc
+    institution: IPGP
+    topic: Multiscale characterization of bare-soil roughness.
   - name: Grégoire Vest
     level: Final-year engineering student
     institution: EPITA
