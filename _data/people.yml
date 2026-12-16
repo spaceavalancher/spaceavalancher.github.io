@@ -19,26 +19,38 @@ phd_alumni:
     year: 2025
     topic: Sediment transport in small Alpine and tropical catchments using satellite imagery, LiDAR, observatory records, and machine learning.
     supervision: 80%; with S. Jacquemoud
+    profile_url: https://scholar.google.com/citations?user=MEHnIRsAAAAJ&hl=en
+    profile_label: Google Scholar
   - name: Coline Hopquin
     year: 2025
     topic: Slow hillslope dynamics at Grand Éboulis on Réunion Island.
     supervision: 30%; with E. Gayer and L. Michon
+    profile_url: https://www.researchgate.net/profile/Coline-Hopquin
+    profile_label: ResearchGate
   - name: Dung Tri Nguyen
     year: 2024
     topic: Bayesian inversion of bidirectional reflectance data for bare-surface roughness retrieval.
     supervision: 50%; with S. Jacquemoud
+    profile_url: https://www.linkedin.com/in/tri-dung-nguyen-738a57262/
+    profile_label: LinkedIn
   - name: Alice Jacob
     year: 2022
     topic: Seismotectonics and planetary photogrammetry for NASA's InSight mission.
     supervision: 25%; with P. Lognonné and C. Perrin
+    profile_url: https://www.linkedin.com/in/alice-jacob-759106111/
+    profile_label: LinkedIn
   - name: Amande Roque-Bernard
     year: 2022
     topic: Suspended-sediment transport in Guadeloupe from field observations and remote sensing.
     supervision: 60%; with E. Lajeunesse
+    profile_url: https://www.linkedin.com/in/amanderoquebernard/
+    profile_label: LinkedIn
   - name: Chloé Daudon
     year: 2020
     topic: Titan fluvial geomorphology and topographic reconstruction of the Huygens landing site.
     supervision: 30%; with S. Rodriguez and S. Jacquemoud
+    profile_url: https://www.linkedin.com/in/chlo%C3%A9-daudon-748954122/
+    profile_label: LinkedIn
 
 former_team:
   - name: Léa Bonnefoy

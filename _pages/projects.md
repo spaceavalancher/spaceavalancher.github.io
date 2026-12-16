@@ -5,14 +5,14 @@ permalink: /projects/
 description:
 nav: true
 nav_order: 4
-display_categories: [datasets, software, teaching, monitoring]
+display_categories: [scientific-codes, tools, datasets, teaching, monitoring]
 horizontal: true
 compact_cards: true
 ---
 <!-- pages/projects.md -->
-This page gathers research datasets, scientific software, teaching resources, and videos associated with my work. Each entry points to a primary repository or archive record, with previews stored locally on this site for long-term stability.
+This page gathers scientific codes, research tools, datasets, teaching resources, and videos associated with my work. Each entry points to a website, repository, or archive record, with previews stored locally on this site for long-term stability.
 
-{% assign category_titles = "datasets:Datasets|software:Software|teaching:Teaching|monitoring:Monitoring|videos:Videos" | split: "|" %}
+{% assign category_titles = "scientific-codes:Scientific codes|tools:Tools|datasets:Datasets|teaching:Teaching|monitoring:Monitoring|videos:Videos" | split: "|" %}
 
 <nav class="resources-jump-menu">
   <p>
@@ -42,7 +42,11 @@ This page gathers research datasets, scientific software, teaching resources, an
       {% assign category_title = parts[1] %}
     {% endif %}
   {% endfor %}
-  {%- assign categorized_projects = site.projects | where: "category", category -%}
+  {%- assign project_category = category -%}
+  {%- if category == "tools" -%}
+    {%- assign project_category = "software" -%}
+  {%- endif -%}
+  {%- assign categorized_projects = site.projects | where: "category", project_category -%}
   {%- assign sorted_projects = categorized_projects | sort: "importance" %}
   <section id="{{ category }}" class="resource-section">
   <h2 class="category">{{ category_title }}</h2>

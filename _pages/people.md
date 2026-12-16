@@ -47,7 +47,7 @@ nav_order: 4
         <tbody>
           {% for person in site.data.people.phd_alumni %}
             <tr>
-              <th scope="row">{{ person.name }}</th>
+              <th scope="row">{{ person.name }}{% if person.profile_url %}<br><a href="{{ person.profile_url | escape }}">{{ person.profile_label | escape }}</a>{% endif %}</th>
               <td>{{ person.year }}</td>
               <td>{{ person.topic }}</td>
               <td>{{ person.supervision }}</td>

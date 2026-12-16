@@ -5,6 +5,6 @@ description: Numerical model for suspended fine-particle transport in steep rive
 img: assets/img/project_preview/steep-relief-river-sediment-transport-model.png
 redirect: https://zenodo.org/records/7893930
 zenodo: https://zenodo.org/records/7893930
-importance: 2
-category: software
+importance: 3
+category: scientific-codes
 ---

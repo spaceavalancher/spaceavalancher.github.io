@@ -44,40 +44,6 @@
       description:
         - Radar analysis of Titan's dunes, lakes, landscapes, and surface properties.
 
-- title: Selected projects and grants
-  type: time_table
-  contents:
-    - title: AVALIASIS — Multimodal detection of avalanches in seismic networks
-      institution: GdR IASIS
-      year: 2026–present
-      description:
-        - Principal investigator; real-time detection and classification using seismic data and machine learning.
-    - title: AVASEIS-3D — 3D Earth Observation to Decode Avalanche Seismology
-      institution: CNES Research Programme
-      year: 2026–present
-      description:
-        - Principal investigator; field seismology, remote sensing, and modeling of snow avalanches.
-    - title: LISTEN-FLASH — Lunar Impact's Seismic and Telescopes European Network for Flash
-      institution: European lunar impact and seismology collaboration
-      year: 2025–present
-      description:
-        - Collaborator; joint interpretation of impact flashes and lunar seismic signals.
-    - title: STERREO — Sediment Transport in Steep Terrains from Remote Sensing and Geochemistry
-      institution: CNES Research Programme
-      year: 2024–present
-      description:
-        - Principal investigator; sediment transfer in Alpine and tropical catchments.
-    - title: EROSAT — Erosion from Geochemistry and Remote Sensing of Landslides in the Tropics
-      institution: LabEx UnivEarthS
-      year: 2021–2023
-      description:
-        - Principal investigator.
-    - title: SIERRA — Remote-Sensing Modeling from Archived Glacier Images
-      institution: INSU PNTS
-      year: 2022
-      description:
-        - Principal investigator.
-
 - title: Supervision and teaching
   type: nested_list
   contents:

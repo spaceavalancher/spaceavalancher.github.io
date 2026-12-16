@@ -6,5 +6,5 @@ img: assets/img/project_preview/shaltop2d.png
 redirect: https://zenodo.org/records/10964107
 zenodo: https://zenodo.org/records/10964107
 importance: 1
-category: software
+category: scientific-codes
 ---
