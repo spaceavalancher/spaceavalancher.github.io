@@ -1,7 +1,7 @@
 ---
 layout: page
 permalink: /support-grants/
-title: Support & Grants
+title: Support
 description: Selected research projects, funding, and collaborations.
 nav: true
 nav_order: 5
