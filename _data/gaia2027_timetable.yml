@@ -1,0 +1,48 @@
+days:
+  - id: wednesday
+    title: Wednesday 6 January
+    short: Wednesday
+  - id: thursday
+    title: Thursday 7 January
+    short: Thursday
+  - id: friday
+    title: Friday 8 January
+    short: Friday
+
+# Times are local (CET). Use five-minute increments. Point events have equal
+# start and end times and kind: marker.
+events:
+  - {day: wednesday, start: "11:00", end: "12:30", title: Arrival and check-in, subtitle: Poster setup, category: pause}
+  - {day: wednesday, start: "12:30", end: "13:30", title: Lunch, category: pause}
+  - {day: wednesday, start: "13:30", end: "14:00", title: Opening session, category: science}
+  - {day: wednesday, start: "14:00", end: "15:30", title: Session 1, subtitle: "Magmas, aquifers and scientific reasoning", category: science}
+  - {day: wednesday, start: "15:30", end: "16:30", title: Coffee and poster preview, category: exchange}
+  - {day: wednesday, start: "16:30", end: "17:30", title: "Who’s who?", subtitle: Mentimeter, category: exchange}
+  - {day: wednesday, start: "17:30", end: "18:30", title: "Lab 0 · Regression", subtitle: and software setup, category: practice}
+  - {day: wednesday, start: "18:30", end: "19:00", title: Free time, category: pause}
+  - {day: wednesday, start: "19:00", end: "19:00", title: School apéritif, category: exchange, kind: marker}
+  - {day: wednesday, start: "19:30", end: "19:30", title: Dinner, category: pause, kind: marker}
+  - {day: thursday, start: "08:30", end: "10:15", title: Session 2, subtitle: "Geology, seismology and deformation", category: science}
+  - {day: thursday, start: "10:15", end: "10:30", title: Coffee, category: pause}
+  - {day: thursday, start: "10:30", end: "11:10", title: Lightning talks, category: science}
+  - {day: thursday, start: "11:10", end: "11:30", title: "Joint Q&A", category: exchange}
+  - {day: thursday, start: "11:30", end: "12:30", title: "Session 3 · Hugo Frezat", subtitle: Keynote and discussion, category: science}
+  - {day: thursday, start: "12:30", end: "13:30", title: Lunch, category: pause}
+  - {day: thursday, start: "13:30", end: "14:15", title: "Session 3 · Talks", subtitle: Modelling and applications, category: science}
+  - {day: thursday, start: "14:15", end: "14:45", title: Coffee, category: pause}
+  - day: thursday
+    start: "14:45"
+    end: "17:15"
+    title: Parallel workshops
+    subtitle: "Level 1 · Multiscale classification of 3D LiDAR point clouds; Level 2 · Clustering and dimensionality reduction for seismo-acoustic signals"
+    category: practice
+  - {day: thursday, start: "17:15", end: "17:30", title: Break, category: pause}
+  - {day: thursday, start: "17:30", end: "19:30", title: Main poster session, subtitle: with apéritif, category: exchange}
+  - {day: thursday, start: "19:30", end: "19:30", title: Dinner, category: pause, kind: marker}
+  - {day: friday, start: "08:30", end: "09:30", title: Hands-on session, subtitle: Large language models, category: practice}
+  - {day: friday, start: "09:30", end: "10:30", title: Three parallel discussion groups, category: exchange}
+  - {day: friday, start: "10:30", end: "11:00", title: Coffee, category: pause}
+  - {day: friday, start: "11:00", end: "11:30", title: Prepare group reports, category: exchange}
+  - {day: friday, start: "11:30", end: "12:00", title: Reports and closing, category: exchange}
+  - {day: friday, start: "12:00", end: "13:15", title: Lunch, category: pause}
+  - {day: friday, start: "13:15", end: "13:15", title: End of school, category: pause, kind: marker}

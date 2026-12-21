@@ -30,12 +30,33 @@
 .gaia-booklet p:last-child { margin-bottom: 0; }
 .gaia-downloads { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
 .gaia .gaia-button { background: #126a65; color: #fff; display: inline-block; font-weight: 700; padding: .8rem 1.1rem; text-decoration: none; }
-.gaia-days { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; }
-.gaia-days > div { border-top: 3px solid #109b9b; padding-top: .9rem; }
-.gaia-days h4 { font-size: 1.05rem; font-weight: 700; }
-.gaia-days h4 span { display: block; font-size: .9rem; font-weight: 400; margin-top: .3rem; }
-.gaia-days ul { padding-left: 1.2rem; margin-bottom: 0; }
-.gaia-days li { margin: .45rem 0; }
+.gaia-timetable-subtitle { margin-bottom: .3rem; }
+.gaia-provisional { color: var(--gaia-teal) !important; font-size: .82rem; font-weight: 700; letter-spacing: .04em; }
+.gaia-legend { display: flex; flex-wrap: wrap; gap: .45rem 1.2rem; list-style: none; padding: 0; margin: 1.4rem 0; font-size: .8rem; }
+.gaia-legend li { display: flex; align-items: center; gap: .4rem; }
+.gaia-key { width: .9rem; height: .9rem; flex: none; border: 1px solid #9aabb5; }
+.gaia-science { background: #204868; }
+.gaia-practice { background: #007974; }
+.gaia-exchange { background: #99402b; }
+.gaia-pause { background: #e7edf2; }
+.gaia-timetable { --gaia-unit: 9px; border: 0; padding: 0; margin: 0; min-width: 0; }
+.gaia-day-input { display: none; }
+.gaia-day-select { display: none; }
+.gaia-chart { display: grid; grid-template-columns: 3.4rem repeat(3, minmax(0, 1fr)); column-gap: .35rem; padding-bottom: 2rem; }
+.gaia .gaia-day-heading { display: flex; align-items: center; justify-content: center; height: 3rem; margin: 0; font-size: .88rem; font-weight: 700; text-align: center; }
+.gaia-axis-grid { position: relative; height: calc(var(--gaia-unit) * 132); }
+.gaia-axis-grid span { position: absolute; top: calc(var(--tick) * var(--gaia-unit) * 6); right: .15rem; transform: translateY(-50%); font-size: .72rem; white-space: nowrap; }
+.gaia-day-grid { display: grid; grid-template-rows: repeat(132, var(--gaia-unit)); background: repeating-linear-gradient(to bottom, #b6c8d2 0 1px, transparent 1px calc(var(--gaia-unit) * 6)); }
+.gaia-slot { min-width: 0; margin: 1px 0; padding: .2rem .4rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; line-height: 1.15; font-size: .76rem; overflow: hidden; }
+.gaia-slot span { color: #fff; }
+.gaia-slot.gaia-pause span { color: #172f48; }
+.gaia-slot-time { font-size: .68rem; }
+.gaia-slot-title { font-weight: 700; }
+.gaia-slot-subtitle, .gaia-slot-description { margin-top: .2rem; }
+.gaia-slot-short { display: block; white-space: nowrap; padding: .2rem; }
+.gaia-slot-short .gaia-slot-time::after { content: " · "; }
+.gaia-marker { position: relative; z-index: 1; align-self: start; color: var(--global-text-color); font-size: .74rem; font-weight: 700; text-align: center; white-space: nowrap; padding-top: .2rem; }
+.gaia-marker time { color: inherit; }
 .gaia-practical { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; }
 .gaia-practical h3 { margin-top: .5rem; }
 .gaia address { font-style: normal; }
@@ -51,6 +72,30 @@ html[data-theme="dark"] .gaia-booklet div, html[data-theme="dark"] .gaia-booklet
 @media (max-width: 700px) {
   .gaia-hero-copy { padding-top: 1.8rem; }
   .gaia section { padding: 2.6rem 0; }
-  .gaia-days, .gaia-practical { grid-template-columns: 1fr; gap: 1.2rem; }
+  .gaia-practical { grid-template-columns: 1fr; gap: 1.2rem; }
   .gaia-booklet { padding: 1.3rem; }
+  .gaia-day-input { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .gaia-day-select { display: flex; margin: 1rem 0 .5rem; border-bottom: 1px solid #9aabb5; }
+  .gaia-day-select label { flex: 1; padding: .6rem .15rem; margin: 0; text-align: center; font-size: .8rem; font-weight: 700; cursor: pointer; border-bottom: 3px solid transparent; }
+  #gaia-day-wednesday:checked ~ .gaia-day-select label[for="gaia-day-wednesday"],
+  #gaia-day-thursday:checked ~ .gaia-day-select label[for="gaia-day-thursday"],
+  #gaia-day-friday:checked ~ .gaia-day-select label[for="gaia-day-friday"] { border-color: #109b9b; color: var(--gaia-teal); }
+  .gaia-day-input:focus-visible ~ .gaia-day-select label { outline: 1px solid transparent; }
+  #gaia-day-wednesday:focus-visible ~ .gaia-day-select label[for="gaia-day-wednesday"],
+  #gaia-day-thursday:focus-visible ~ .gaia-day-select label[for="gaia-day-thursday"],
+  #gaia-day-friday:focus-visible ~ .gaia-day-select label[for="gaia-day-friday"] { outline: 3px solid #e74c32; outline-offset: -3px; }
+  .gaia-chart { grid-template-columns: 3.4rem minmax(0, 1fr); }
+  .gaia-day { display: none; }
+  #gaia-day-wednesday:checked ~ .gaia-chart .gaia-day-wednesday,
+  #gaia-day-thursday:checked ~ .gaia-chart .gaia-day-thursday,
+  #gaia-day-friday:checked ~ .gaia-chart .gaia-day-friday { display: block; }
+}
+@media print {
+  .gaia-timetable { --gaia-unit: 6px; break-inside: avoid; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .gaia-day-select, .gaia-day-input { display: none; }
+  .gaia-chart { grid-template-columns: 3.4rem repeat(3, minmax(0, 1fr)); }
+  .gaia-day { display: block !important; }
+  .gaia-slot { padding: 0 2px; font-size: 9px; }
+  .gaia-slot-time { font-size: 8px; }
+  .gaia-slot-subtitle, .gaia-slot-description { margin-top: 1px; }
 }

@@ -65,13 +65,66 @@ nav: false
         {% endif %}
       </div>
     </div>
-    <h3>Programme overview</h3>
-    <p>{% if event.status == 'archive' %}The programme PDF is the authoritative source for the detailed timetable.{% else %}The detailed timetable will be available in the programme PDF.{% endif %}</p>
-    <div class="gaia-days">
-      <div><h4>Wednesday <span>6 January</span></h4><ul><li>Welcome and opening session</li><li>Scientific presentations</li><li>Participant introductions</li><li>Poster session A</li><li>Optional software installation and setup</li></ul></div>
-      <div><h4>Thursday <span>7 January</span></h4><ul><li>Keynotes and scientific presentations</li><li>Lightning talks</li><li>Parallel hands-on workshops</li><li>Poster session B</li></ul></div>
-      <div><h4>Friday <span>8 January</span></h4><ul><li>Hands-on session on large language models</li><li>Thematic group discussions</li><li>Collective reports and closing session</li><li>Scientific programme ends at 12:00</li></ul></div>
-    </div>
+    <h3 id="programme-glance">Programme at a glance</h3>
+    <p class="gaia-timetable-subtitle">6–8 January 2027 · Les Houches · Local time (CET)</p>
+    <p class="gaia-provisional">Provisional programme</p>
+    <ul class="gaia-legend" aria-label="Programme categories">
+      <li><span class="gaia-key gaia-science"></span>Scientific sessions</li>
+      <li><span class="gaia-key gaia-practice"></span>Hands-on work</li>
+      <li><span class="gaia-key gaia-exchange"></span>Discussion and posters</li>
+      <li><span class="gaia-key gaia-pause"></span>Breaks and arrival</li>
+    </ul>
+    <fieldset class="gaia-timetable" aria-labelledby="programme-glance">
+      <legend class="gaia-sr-only">Choose a day on mobile</legend>
+      {% for day in site.data.gaia2027_timetable.days %}
+      <input class="gaia-day-input" type="radio" name="gaia-day" id="gaia-day-{{ day.id }}" value="{{ day.id }}" {% if forloop.first %}checked{% endif %}>
+      {% endfor %}
+      <div class="gaia-day-select">
+        {% for day in site.data.gaia2027_timetable.days %}<label for="gaia-day-{{ day.id }}">{{ day.short }}</label>{% endfor %}
+      </div>
+      <div class="gaia-chart">
+        <div class="gaia-axis" aria-hidden="true">
+          <div class="gaia-day-heading"></div>
+          <div class="gaia-axis-grid">
+            {% for tick in (0..22) %}
+              {% assign minutes = tick | times: 30 | plus: 510 %}
+              {% assign hours = minutes | divided_by: 60 | prepend: '0' | slice: -2, 2 %}
+              {% assign minute = minutes | modulo: 60 | prepend: '0' | slice: -2, 2 %}
+              <span style="--tick: {{ tick }}">{{ hours }}:{{ minute }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% for day in site.data.gaia2027_timetable.days %}
+        <div class="gaia-day gaia-day-{{ day.id }}">
+          <h4 class="gaia-day-heading">{{ day.title }}</h4>
+          <div class="gaia-day-grid">
+            {% assign slots = site.data.gaia2027_timetable.events | where: "day", day.id %}
+            {% for slot in slots %}
+              {% assign start_parts = slot.start | split: ':' %}
+              {% assign end_parts = slot.end | split: ':' %}
+              {% assign start_hour = start_parts[0] | plus: 0 | times: 60 %}
+              {% assign end_hour = end_parts[0] | plus: 0 | times: 60 %}
+              {% assign start_minutes = start_hour | plus: start_parts[1] %}
+              {% assign end_minutes = end_hour | plus: end_parts[1] %}
+              {% assign row = start_minutes | minus: 510 | divided_by: 5 | plus: 1 %}
+              {% assign duration = end_minutes | minus: start_minutes %}
+              {% assign span = duration | divided_by: 5 %}
+              {% if slot.kind == 'marker' %}
+              <div class="gaia-marker" style="grid-row: {{ row }} / span 1"><time>{{ slot.start }}</time> · {{ slot.title | escape }}</div>
+              {% else %}
+              <div class="gaia-slot gaia-{{ slot.category }}{% if duration <= 20 %} gaia-slot-short{% endif %}" style="grid-row: {{ row }} / span {{ span }}">
+                <span class="gaia-slot-time"><time>{{ slot.start }}</time>–<time>{{ slot.end }}</time></span>
+                <span class="gaia-slot-title">{{ slot.title | escape }}</span>
+                {% if slot.subtitle %}<span class="gaia-slot-subtitle">{{ slot.subtitle | escape }}</span>{% endif %}
+                {% if slot.description %}<span class="gaia-slot-description">{{ slot.description | escape }}</span>{% endif %}
+              </div>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+    </fieldset>
   </section>
 
   <section id="practical">

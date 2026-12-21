@@ -12,8 +12,11 @@ The page is `_pages/gaia2027.html`; its configurable details are in
    publication is enabled **and** the file exists. Replace the PDF at the same
    path to publish later validated revisions; update the revision date as needed.
 
-The PDF is the authoritative detailed programme. Update the high-level
-overview in `_pages/gaia2027.html` only when appropriate.
+The at-a-glance chart is generated from `_data/gaia2027_timetable.yml`.
+Edit event times and labels there, using local CET times in five-minute
+increments. Set `kind: marker` and identical start and end times for a
+point-in-time event. Keep events ordered by day and check for overlaps.
+The validated PDF remains the authoritative detailed programme.
 
 ## Practical information and archive
 
