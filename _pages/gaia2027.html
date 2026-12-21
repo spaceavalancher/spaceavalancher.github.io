@@ -1,0 +1,131 @@
+---
+layout: default
+permalink: /gaia2027/
+title: GAIA 2027 | Geosciences Artificial Intelligence Applications
+description: "GAIA 2027: a collaborative retreat on artificial intelligence in Earth and planetary sciences, 6–8 January 2027 in Les Houches."
+gaia2027: true
+nav: false
+---
+{% assign event = site.data.gaia2027 %}
+{% assign booklet = site.static_files | where: "path", event.programme.pdf | first %}
+<main class="gaia">
+  <header class="gaia-hero">
+    <img class="gaia-banner" src="{{ '/assets/img/gaia2027/gaia-banner.png' | relative_url }}" alt="GAIA illustration of snowy mountains and pine trees, Les Houches, 6–8 January 2027" width="3840" height="560">
+    <div class="gaia-hero-copy">
+      <p class="gaia-eyebrow">{% if event.status == 'archive' %}Scientific archive{% else %}Winter school &amp; lab retreat{% endif %}</p>
+      <h1>GAIA 2027</h1>
+      <p class="gaia-subtitle">Geosciences Artificial Intelligence Applications</p>
+      <p class="gaia-place"><strong>6–8 January 2027</strong><br>École de physique des Houches<br>French Alps, France</p>
+    </div>
+  </header>
+
+  <nav class="gaia-nav" aria-label="GAIA page sections">
+    <a href="#about">About</a>
+    <a href="#rationale">Scientific rationale</a>
+    <a href="#programme">Programme</a>
+    <a href="#practical">Practical information</a>
+    <a href="#committee">Organising committee</a>
+    <a href="#partners">Partners</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <section id="about">
+    <p class="gaia-eyebrow">A collaborative retreat</p>
+    <h2>About GAIA</h2>
+    <p>Hosted at the École de physique des Houches in the French Alps, GAIA {% if event.status == 'archive' %}brought{% else %}brings{% endif %} together researchers and engineers for an open, interactive retreat on artificial intelligence in Earth and planetary sciences.</p>
+    <p>Rather than a traditional conference, the retreat combines scientific presentations, hands-on activities and informal exchanges, with time for interdisciplinary discussion, collective learning and new collaborations.</p>
+  </section>
+
+  <section id="rationale">
+    <p class="gaia-eyebrow">Science &amp; collaboration</p>
+    <h2>Scientific rationale</h2>
+    <p>Advances in instrumentation have transformed our ability to observe Earth and planetary processes at increasingly fine spatial, temporal and spectral resolution. The growing volume and complexity of these observations, and the community repositories that make them available, present new opportunities as well as challenges.</p>
+    <p>Interpreting and modelling these data requires approaches able to address coupled processes across scales and physical domains. Artificial intelligence and machine learning can help extract information from complex datasets, bridge scales and integrate observations with physical models.</p>
+    <p>GAIA offers a space to share experience and expertise, discuss recent developments and explore theoretical and practical AI methods suited to our disciplines.</p>
+    <h3>Launching the AI Working Group</h3>
+    <p>The retreat {% if event.status == 'archive' %}introduced and formally launched{% else %}will introduce and formally launch{% endif %} an AI Working Group connecting researchers and engineers interested in data-driven approaches to Earth and planetary sciences. Its objectives include AI teaching, model development and storage, shared computational and educational resources, and good practices across the community.</p>
+  </section>
+
+  <section id="programme">
+    <p class="gaia-eyebrow">6–8 January 2027</p>
+    <h2>Scientific programme</h2>
+    <div class="gaia-booklet">
+      <div>
+        <h3>Programme and Book of Abstracts</h3>
+        {% if event.programme.published and booklet %}
+        <p>The complete programme and book of abstracts are available as a single PDF.{% if event.programme.revision != blank %} Revision: {{ event.programme.revision | escape }}.{% endif %}</p>
+        <div class="gaia-downloads">
+          <a class="gaia-button" href="{{ event.programme.pdf | relative_url }}" download>Download programme and abstracts (PDF)</a>
+          <a href="{{ event.programme.pdf | relative_url }}" target="_blank" rel="noopener">View online <span class="gaia-sr-only">(opens in a new tab)</span>↗</a>
+        </div>
+        {% elsif event.status == 'archive' %}
+        <p>The programme and book of abstracts are not currently available on this page.</p>
+        {% else %}
+        <p>The scientific programme is currently being finalised. The complete programme and book of abstracts will be available here shortly.</p>
+        {% endif %}
+      </div>
+    </div>
+    <h3>Programme overview</h3>
+    <p>{% if event.status == 'archive' %}The programme PDF is the authoritative source for the detailed timetable.{% else %}The detailed timetable will be available in the programme PDF.{% endif %}</p>
+    <div class="gaia-days">
+      <div><h4>Wednesday <span>6 January</span></h4><ul><li>Welcome and opening session</li><li>Scientific presentations</li><li>Participant introductions</li><li>Poster session A</li><li>Optional software installation and setup</li></ul></div>
+      <div><h4>Thursday <span>7 January</span></h4><ul><li>Keynotes and scientific presentations</li><li>Lightning talks</li><li>Parallel hands-on workshops</li><li>Poster session B</li></ul></div>
+      <div><h4>Friday <span>8 January</span></h4><ul><li>Hands-on session on large language models</li><li>Thematic group discussions</li><li>Collective reports and closing session</li><li>Scientific programme ends at 12:00</li></ul></div>
+    </div>
+  </section>
+
+  <section id="practical">
+    <p class="gaia-eyebrow">{% if event.status == 'archive' %}Venue and travel{% else %}Plan your visit{% endif %}</p>
+    <h2>Practical information</h2>
+    <div class="gaia-practical">
+      <div>
+        <h3>Venue</h3>
+        <address>École de physique des Houches<br>149 Chemin de la Côte<br>74310 Les Houches<br>France</address>
+        <p><a href="https://www.houches-school-physics.com/">Official school website</a><br>
+          <a href="https://www.houches-school-physics.com/practical-information/access/">Access</a> ·
+          <a href="https://www.houches-school-physics.com/practical-information/facilities/">Facilities</a> ·
+          <a href="https://www.houches-school-physics.com/practical-information/your-stay/">Accommodation and your stay</a></p>
+        {% unless event.status == 'archive' %}<p>{{ event.practical.registration | escape }} {{ event.practical.travel | escape }}</p>{% endunless %}
+      </div>
+      {% unless event.status == 'archive' %}
+      <div>
+        <h3>Chambéry–Les Houches shuttle</h3>
+        <p>{{ event.shuttle.description | escape }}</p>
+        <p>Please contact the organising committee for confirmed arrangements.</p>
+      </div>
+      {% endunless %}
+    </div>
+  </section>
+
+  <section id="committee">
+    <p class="gaia-eyebrow">The people behind GAIA</p>
+    <h2>Organising committee</h2>
+    <ul class="gaia-committee">
+      <li><a href="https://geophysx.edu.eu.org/">Antoine Lucas</a></li>
+      <li><a href="https://www.researchgate.net/profile/Lise-Retailleau">Lise Retailleau</a></li>
+      <li><a href="https://leonard-seydoux.github.io/">Léonard Seydoux</a></li>
+      <li><a href="https://www.researchgate.net/profile/Eric-Gayer">Éric Gayer</a></li>
+      <li><a href="https://www.researchgate.net/profile/Fidel-Costa">Fidel Costa</a></li>
+    </ul>
+  </section>
+
+  <section id="partners">
+    <p class="gaia-eyebrow">Acknowledgements</p>
+    <h2>Partners &amp; support</h2>
+    <p>We gratefully acknowledge the support of the following institutions and networks.</p>
+    <div class="gaia-partners">
+      <div><img src="{{ '/assets/img/gaia2027/ipgp.png' | relative_url }}" alt="Institut de physique du globe de Paris logo" loading="lazy" width="200" height="200"><span>IPGP</span></div>
+      <div><img src="{{ '/assets/img/gaia2027/nuts.png' | relative_url }}" alt="NuTS logo" loading="lazy" width="180" height="180"><span>NuTS</span></div>
+      <div class="gaia-school-logo"><img src="{{ '/assets/img/gaia2027/les-houches-school.png' | relative_url }}" alt="École de physique des Houches logo" loading="lazy" width="1400" height="187"><span>École de physique des Houches</span></div>
+      <div><span>GdR IASIS</span></div>
+      <div><img src="{{ '/assets/img/gaia2027/cnes.png' | relative_url }}" alt="CNES logo" loading="lazy" width="200" height="200"><span>CNES</span></div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <p class="gaia-eyebrow">Get in touch</p>
+    <h2>Contact</h2>
+    <p>Organising committee: <a href="mailto:gaia-leshouches-crew@groupes.renater.fr">gaia-leshouches-crew@groupes.renater.fr</a></p>
+    <p><a href="https://solarsystem.events/event/6/">Official Indico website</a></p>
+  </section>
+</main>

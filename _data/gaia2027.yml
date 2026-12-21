@@ -1,0 +1,15 @@
+status: upcoming # Change to archive after the event.
+programme:
+  published: false
+  pdf: /assets/gaia2027/GAIA2027-Booklet.pdf
+  revision: "" # Optional, e.g. "8 January 2027".
+shuttle:
+  description: >-
+    A shuttle between Chambéry TGV railway station and Les Houches is planned.
+    The proposed departure from Chambéry is around 10:00 on Wednesday 6 January.
+    The proposed return leaves the school around 14:00 on Friday 8 January,
+    arriving in Chambéry around 15:50. All times are provisional and subject
+    to confirmation.
+practical:
+  registration: Registration is closed.
+  travel: Participants are responsible for arranging and covering their travel to and from Chambéry.

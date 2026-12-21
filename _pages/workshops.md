@@ -12,6 +12,7 @@ I co-organize several meetings and workshops at the national and international l
 
 ### 2027 
 #### Geosciences Artificial Intelligence Applications (École de physique des Houches)
+- Event page: [GAIA 2027]({{ '/gaia2027/' | relative_url }})
 - Website: [https://solarsystem.events/event/6/](https://solarsystem.events/event/6/) 
 
 ---
